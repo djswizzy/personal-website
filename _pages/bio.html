@@ -1,0 +1,23 @@
+---
+layout: editorial
+title: "Bio"
+permalink: /bio/
+hobbies:
+  - 3D printing
+  - Scuba diving
+  - Hiking
+  - Snowboarding
+  - Wakeboarding
+---
+
+<p>I’m David Calvert, a computational astrophysicist and an AI/ML scientist at Atomionics. Outside of work, I enjoy 3D printing, scuba diving, and hiking. I also love board sports, especially snowboarding and wakeboarding.</p>
+
+<h2>Hobbies</h2>
+<div class="hobby-gallery">
+  {% for hobby in page.hobbies %}
+  <figure>
+    <div class="hobby-photo" aria-hidden="true">Photo placeholder</div>
+    <figcaption>{{ hobby }}</figcaption>
+  </figure>
+  {% endfor %}
+</div>
