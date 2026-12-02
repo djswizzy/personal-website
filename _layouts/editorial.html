@@ -15,11 +15,15 @@
 
     <header id="header">
       <a class="logo" href="{{ '/' | relative_url }}"><strong>David Calvert</strong></a>
-      <details class="site-menu"><summary aria-label="Menu"><span class="menu-icon" aria-hidden="true"></span></summary><nav aria-label="Primary">
+      <button type="button" class="menu-toggle" popovertarget="site-menu" aria-label="Open menu"><span class="menu-icon" aria-hidden="true"></span></button>
+      <div id="site-menu" popover>
+        <button type="button" class="menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close menu">×</button>
+        <nav aria-label="Primary">
         {% for item in site.data.navigation.main %}
           <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
         {% endfor %}
-      </nav></details>
+        </nav>
+      </div>
 
     </header>
     <main id="content" tabindex="-1">
