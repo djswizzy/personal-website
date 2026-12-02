@@ -15,7 +15,7 @@
 
     <header id="header">
       <a class="logo" href="{{ '/' | relative_url }}"><strong>David Calvert</strong></a>
-      <details class="site-menu"><summary>Menu</summary><nav aria-label="Primary">
+      <details class="site-menu"><summary aria-label="Menu"><span class="menu-icon" aria-hidden="true"></span></summary><nav aria-label="Primary">
         {% for item in site.data.navigation.main %}
           <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
         {% endfor %}
