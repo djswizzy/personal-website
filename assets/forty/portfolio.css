@@ -207,3 +207,14 @@ figcaption strong { display:block; }
 @media (max-width: 600px) {
   .hobby-row { display: grid; gap: 1.75rem; }
 }
+.hobby-row .guestbook {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 .35rem;
+}
+.guestbook figcaption { grid-column: 1 / -1; }
+@media (max-width: 600px) {
+  .hobby-row .guestbook { grid-template-columns: minmax(0, 1fr); }
+  .guestbook img + img { margin-top: .35rem; }
+}
