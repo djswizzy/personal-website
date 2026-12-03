@@ -3,21 +3,46 @@ layout: editorial
 title: "Bio"
 permalink: /bio/
 hobbies:
-  - 3D printing
-  - Scuba diving
-  - Hiking
-  - Snowboarding
-  - Wakeboarding
+  - name: Scuba diving
+    photo: scuba.jpg
+    width: 821
+    height: 1400
+    alt: Three divers in wetsuits and scuba gear standing together outdoors.
+    caption: "Diving trip to a sunken quarry"
+  - name: Snowboarding and wakeboarding
+    photo: snowboard.jpg
+    width: 1400
+    height: 1400
+    alt: Two riders in colorful striped snowsuits on a snowy slope, one holding a snowboard.
+    caption: "Snowboarding afternoon in West Virigina"
+  - name: Hiking
+    photo: hiking.jpg
+    width: 1400
+    height: 933
+    alt: Two hikers at an overlook above a forested valley framed by granite cliffs.
+    caption: "Hiking in Yosemite!"
+  - name: Astronomy
+    photo: moon.jpg
+    width: 1400
+    height: 1179
+    alt: A close-up of the Moon showing craters and dark plains.
+    caption: "A photo I took of the moon through my telescope"
 ---
 
-<p>I’m David Calvert, a computational astrophysicist and an AI/ML scientist at Atomionics. Outside of work, I enjoy 3D printing, scuba diving, and hiking. I also love board sports, especially snowboarding and wakeboarding.</p>
+<p>Outside of work, I enjoy any hobbies that take me outside and let me tinker with cool tech. Whether it's designing a cool new 3D print, getting out to my local national park, or using some kind of board to go fast, I love to appreciate the natural beauty of the world while taking on challenges and learning new skills. I've always had a passion for space and spend a lot of time looking at the stars.</p>
 
 <h2>Hobbies</h2>
 <div class="hobby-gallery">
   {% for hobby in page.hobbies %}
-  <figure>
-    <div class="hobby-photo" aria-hidden="true">Photo placeholder</div>
-    <figcaption>{{ hobby }}</figcaption>
-  </figure>
+    {% assign column = forloop.index0 | modulo: 2 %}
+    {% if column == 0 %}<div class="hobby-row">{% endif %}
+      <figure style="--ratio: calc({{ hobby.width }} / {{ hobby.height }})">
+        <img width="{{ hobby.width }}" height="{{ hobby.height }}" src="{{ hobby.photo | prepend: '/images/hobbies/' | relative_url }}" alt="{{ hobby.alt | escape }}">
+        {% assign caption = hobby.caption | strip %}
+        {% if caption != empty %}
+          <figcaption>{{ caption | escape }}</figcaption>
+        {% endif %}
+      </figure>
+    {% if column == 1 or forloop.last %}</div>{% endif %}
   {% endfor %}
 </div>

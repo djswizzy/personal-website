@@ -181,17 +181,29 @@ figcaption strong { display:block; }
 #ai-ml + .project-grid .project-card { grid-template-rows:min-content 1fr; align-items:start; }
 .project-card ul { font-size:16px; line-height:1.6; margin:0 0 16px; padding-left:1.2rem; }
 .project-card h4 { margin:16px 0 8px; font-size:17px; }
-.hobby-gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-  gap: 1.5rem;
+.hobby-gallery { display: grid; gap: 1.75rem; }
+.hobby-row { display: flex; gap: 1.25rem; }
+/* Widths proportional to the photos' aspect ratios give each row a common height. */
+.hobby-row figure {
+  flex: var(--ratio) 1 0;
+  min-width: 0;
+  margin: 0;
+  border-radius: .4rem;
+  overflow: hidden;
+  background: #1d3048;
+  box-shadow: 0 0 0 1px var(--line);
 }
-.hobby-photo {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 3;
-  border: 1px dashed currentColor;
-  border-radius: .35rem;
-  font-size: .875rem;
+.hobby-row img { display: block; width: 100%; height: auto; }
+.hobby-row figcaption {
+  margin: 0;
+  padding: .5rem .8rem .65rem;
+  color: #c4d2e2;
+  font-size: .9rem;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
-.hobby-gallery figcaption { margin-top: .5rem; font-weight: 600; }
+@media (max-width: 600px) {
+  .hobby-row { display: grid; gap: 1.75rem; }
+}
